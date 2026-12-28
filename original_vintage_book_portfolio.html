@@ -1,0 +1,1923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zeba Dalal — Storyteller's Portfolio</title>
+
+  <!-- Google Fonts: Classic 19th-Century Literary Serifs -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & RESET
+       ========================================================================== */
+    :root {
+      --bg-wood-dark: #0e0b09;
+      --bg-wood-mid: #1a1410;
+      --paper-light: #f5ebd6;
+      --paper-mid: #ebdcb9;
+      --paper-edge: #d7c39c;
+      --paper-shadow: #bfa87e;
+      --cloth-cover: #52483c;
+      --cloth-dark: #383028;
+      --ink-primary: #261e17;
+      --ink-secondary: #4e4033;
+      --ink-muted: #7b6a58;
+      --terracotta: #a34836;
+      --brass: #7a6037;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'EB Garamond', Georgia, serif;
+      --book-tilt: -3.8deg;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-wood-dark);
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       2. MOODY WOODEN DESK BACKGROUND
+       ========================================================================== */
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4.5rem 1.25rem 3.5rem;
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(58, 43, 31, 0.42) 0%, rgba(14, 11, 9, 0.96) 72%),
+        repeating-linear-gradient(
+          92deg,
+          rgba(255, 255, 255, 0.012) 0px,
+          rgba(255, 255, 255, 0.012) 2px,
+          transparent 2px,
+          transparent 14px
+        ),
+        linear-gradient(160deg, #1b1510 0%, #0d0a08 100%);
+      position: relative;
+    }
+
+    /* ==========================================================================
+       3. PHYSICAL BOOK STAGE & PERSPECTIVE
+       ========================================================================== */
+    .book-stage {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      margin: 1.5rem auto 2.25rem;
+      --tilt-x: 0deg;
+      --tilt-y: 0deg;
+      transform:
+        perspective(1400px)
+        rotate(var(--book-tilt))
+        rotateX(var(--tilt-x))
+        rotateY(var(--tilt-y));
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(-12px 26px 34px rgba(0, 0, 0, 0.78));
+      animation: bookArrive 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes bookArrive {
+      from {
+        opacity: 0;
+        transform: perspective(1400px) rotate(calc(var(--book-tilt) - 1.5deg)) translateY(22px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: perspective(1400px) rotate(var(--book-tilt)) translateY(0) scale(1);
+      }
+    }
+
+    /* Subtle glimpse of the left-hand page curving away into the spine */
+    .left-page-glimpse {
+      position: absolute;
+      top: -6px;
+      bottom: 8px;
+      left: -28px;
+      width: 32px;
+      background: linear-gradient(to left, #c8b38c 0%, #e7d8b9 48%, #d2be98 100%);
+      border-radius: 14px 0 0 8px;
+      box-shadow:
+        inset -8px 0 14px rgba(34, 22, 12, 0.36),
+        -10px 8px 22px rgba(0, 0, 0, 0.65);
+      transform: skewY(3deg);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Cloth hardcover board peeking out at the bottom-right */
+    .book-hardcover {
+      position: absolute;
+      top: 10px;
+      left: -4px;
+      right: -20px;
+      bottom: -22px;
+      background-color: var(--cloth-cover);
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.03) 0px,
+          rgba(255, 255, 255, 0.03) 1px,
+          transparent 1px,
+          transparent 3px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(0, 0, 0, 0.08) 0px,
+          rgba(0, 0, 0, 0.08) 1px,
+          transparent 1px,
+          transparent 3px
+        ),
+        linear-gradient(135deg, #625648 0%, #4b4136 55%, #342c24 100%);
+      border-radius: 2px 7px 9px 4px;
+      box-shadow:
+        18px 28px 50px rgba(0, 0, 0, 0.72),
+        inset 0 0 0 1px rgba(255, 248, 232, 0.08);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Stacked right-hand page edges */
+    .page-stack-right {
+      position: absolute;
+      top: 4px;
+      bottom: -11px;
+      right: -13px;
+      width: 14px;
+      background: repeating-linear-gradient(
+        to right,
+        #e8dac0 0px,
+        #e8dac0 1.2px,
+        #c5b18c 1.2px,
+        #c5b18c 2.2px
+      );
+      border-radius: 0 3px 4px 0;
+      box-shadow:
+        inset 2px 0 4px rgba(45, 32, 18, 0.25),
+        inset -2px 0 5px rgba(30, 20, 10, 0.35);
+      transform: skewY(36deg);
+      transform-origin: top left;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* Stacked bottom page edges */
+    .page-stack-bottom {
+      position: absolute;
+      left: 3px;
+      right: -12px;
+      bottom: -14px;
+      height: 14px;
+      background: repeating-linear-gradient(
+        to bottom,
+        #e6d7ba 0px,
+        #e6d7ba 1.3px,
+        #c2ae8a 1.3px,
+        #c2ae8a 2.4px
+      );
+      border-radius: 0 0 4px 3px;
+      box-shadow:
+        inset 0 2px 4px rgba(45, 32, 18, 0.22),
+        inset 0 -3px 6px rgba(25, 16, 8, 0.35);
+      transform: skewX(42deg);
+      transform-origin: top left;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       4. TWO-LAYER TASSELED BOOKMARKS
+          - .bookmarks-rail sits BEHIND the main page (tabs tucked in)
+          - .bookmarks-tassels-rail sits IN FRONT of the page (tassels draped over)
+       ========================================================================== */
+    .bookmarks-rail,
+    .bookmarks-tassels-rail {
+      position: absolute;
+      top: -46px;
+      left: 3.2rem;
+      right: 1.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.25rem;
+      pointer-events: none;
+    }
+
+    .bookmarks-rail {
+      z-index: 4; /* Tucked behind .book-page (z-index: 6) */
+    }
+
+    .bookmarks-tassels-rail {
+      z-index: 18; /* Draped in front of .book-page */
+    }
+
+    .bookmark-item,
+    .bookmark-tassel-anchor {
+      position: relative;
+      width: 52px;
+      height: 62px;
+      transform-origin: bottom center;
+      transform:
+        translateY(var(--bm-y, 0px))
+        scale(var(--bm-scale, 1))
+        rotateY(var(--bm-rot-y, 0deg))
+        rotateX(var(--bm-rot-x, 0deg))
+        skewX(var(--bm-skew-x, 0deg));
+      filter: brightness(var(--bm-brightness, 1)) sepia(var(--bm-sepia, 0));
+      transition:
+        transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.3s ease;
+    }
+
+    .bookmark-item {
+      pointer-events: auto;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      outline: none;
+    }
+
+    .bookmark-tab {
+      position: relative;
+      width: 44px;
+      height: 58px;
+      background: linear-gradient(180deg, #f6ecd7 0%, #eadbc0 80%, #d5c09b 100%);
+      border: 1px solid rgba(112, 88, 60, 0.35);
+      border-bottom: none;
+      border-radius: 4px 4px 0 0;
+      box-shadow:
+        0 -3px 8px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 15px;
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    /* Small punched eyelet hole on upper-right of the tab */
+    .bookmark-tab::before {
+      content: '';
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #231c16;
+      box-shadow: 0 0 0 1.4px #8b765b;
+    }
+
+    .bookmark-numeral {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--ink-primary);
+      line-height: 1;
+      transition: color 0.25s ease;
+    }
+
+    .bookmark-item:focus-visible .bookmark-tab {
+      outline: 2px solid var(--terracotta);
+      outline-offset: 2px;
+    }
+
+    /* Hanging cord + bronze spiral + pearl + cream thread tassel anchored to upper-right eyelet */
+    .bookmark-tassel-wrap {
+      position: absolute;
+      top: 10px;
+      right: -8px;
+      z-index: 5;
+      transform-origin: top center;
+      pointer-events: none;
+      filter: drop-shadow(2px 4px 3px rgba(24, 16, 8, 0.34));
+      animation: tasselIdleSway var(--sway-dur, 4.6s) ease-in-out var(--sway-delay, 0s) infinite;
+    }
+
+    /* Hover, Active & Synced States */
+    .bookmark-item:hover,
+    .bookmark-item.is-hovered,
+    .bookmark-tassel-anchor.is-hovered {
+      transform:
+        translateY(calc(var(--bm-y, 0px) - 13px))
+        scale(calc(var(--bm-scale, 1) * 1.04))
+        rotateY(0deg)
+        rotateX(0deg)
+        skewX(0deg);
+      filter: brightness(1.05) sepia(0);
+    }
+
+    .bookmark-item.is-active,
+    .bookmark-tassel-anchor.is-active {
+      transform:
+        translateY(calc(var(--bm-y, 0px) - 10px))
+        scale(calc(var(--bm-scale, 1) * 1.03))
+        rotateY(0deg)
+        rotateX(0deg)
+        skewX(0deg);
+      filter: brightness(1.04) sepia(0);
+    }
+
+    .bookmark-item:hover .bookmark-numeral,
+    .bookmark-item.is-hovered .bookmark-numeral,
+    .bookmark-item.is-active .bookmark-numeral {
+      color: var(--terracotta);
+    }
+
+    .bookmark-item.is-active .bookmark-tab {
+      background: linear-gradient(180deg, #fcf5e7 0%, #f1e3c7 85%, #e2cfa9 100%);
+      box-shadow:
+        0 -4px 10px rgba(0, 0, 0, 0.34),
+        inset 0 2px 0 rgba(163, 72, 54, 0.42);
+    }
+
+    .bookmark-tassel-anchor.is-hovered .bookmark-tassel-wrap {
+      animation: tasselSway 1.35s ease-in-out infinite;
+    }
+
+    /* Opening invitation wave: bookmarks gently lift in sequence to invite interaction */
+    .bookmark-item.is-wave,
+    .bookmark-tassel-anchor.is-wave {
+      transform:
+        translateY(calc(var(--bm-y, 0px) - 11px))
+        scale(calc(var(--bm-scale, 1) * 1.03))
+        rotateY(0deg)
+        rotateX(0deg)
+        skewX(0deg);
+      filter: brightness(1.04) sepia(0);
+    }
+
+    .bookmark-tassel-anchor.is-wave .bookmark-tassel-wrap {
+      animation: tasselSway 1.1s ease-in-out;
+    }
+
+    /* Tooltip above each bookmark */
+    .bookmark-tooltip {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      background: rgba(24, 19, 15, 0.94);
+      color: var(--paper-light);
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      white-space: nowrap;
+      padding: 0.28rem 0.6rem;
+      border-radius: 4px;
+      border: 1px solid rgba(215, 195, 156, 0.25);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .bookmark-tassel-anchor.is-hovered .bookmark-tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes tasselSway {
+      0%   { transform: rotate(0deg); }
+      25%  { transform: rotate(5.5deg); }
+      55%  { transform: rotate(-4.5deg); }
+      80%  { transform: rotate(2.5deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    @keyframes tasselIdleSway {
+      0%, 100% { transform: rotate(-1.4deg); }
+      50%      { transform: rotate(1.6deg); }
+    }
+
+    /* ==========================================================================
+       5. MAIN RIGHT-HAND BOOK PAGE
+       ========================================================================== */
+    .book-page {
+      position: relative;
+      z-index: 6;
+      min-height: 760px;
+      background-color: var(--paper-light);
+      background-image:
+        radial-gradient(ellipse at 60% 38%, #f8f0df 0%, var(--paper-light) 55%, #e6d6b5 100%);
+      border-radius: 2px 5px 5px 2px;
+      box-shadow:
+        inset 28px 0 38px -14px rgba(42, 28, 14, 0.34),
+        inset 6px 0 10px -2px rgba(42, 28, 14, 0.24),
+        inset -2px -2px 8px rgba(80, 60, 35, 0.14),
+        0 2px 8px rgba(0, 0, 0, 0.3);
+      padding: 6.4rem 3.4rem 2.4rem 4.1rem;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Subtle SVG paper grain overlay */
+    .paper-grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.22;
+      pointer-events: none;
+      mix-blend-mode: multiply;
+      z-index: 1;
+    }
+
+    /* Warm desk-lamp sheen that softly tracks cursor movement */
+    .page-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0;
+      background: radial-gradient(
+        circle 280px at var(--sheen-x, 50%) var(--sheen-y, 40%),
+        rgba(255, 248, 226, 0.34) 0%,
+        rgba(255, 244, 214, 0.08) 45%,
+        transparent 75%
+      );
+      transition: opacity 0.45s ease;
+    }
+
+    .book-page:hover .page-sheen {
+      opacity: 1;
+    }
+
+    /* Physical sweeping paper leaf during page turns */
+    .page-turn-leaf {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 14;
+      opacity: 0;
+      background: linear-gradient(
+        to left,
+        rgba(247, 238, 217, 0.96) 0%,
+        rgba(232, 216, 184, 0.92) 58%,
+        rgba(145, 114, 74, 0.36) 86%,
+        rgba(40, 26, 12, 0.22) 100%
+      );
+      box-shadow: -14px 0 28px rgba(32, 20, 8, 0.28);
+      transform-origin: left center;
+    }
+
+    .page-turn-leaf.is-flipping-forward {
+      animation: leafTurnForward 0.56s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+    }
+
+    .page-turn-leaf.is-flipping-back {
+      animation: leafTurnBack 0.56s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+    }
+
+    @keyframes leafTurnForward {
+      0% {
+        opacity: 0;
+        transform: translateX(100%) skewY(-2deg) scaleX(0.2);
+      }
+      22% {
+        opacity: 0.95;
+      }
+      55% {
+        opacity: 0.9;
+        transform: translateX(8%) skewY(1.2deg) scaleX(0.92);
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(-105%) skewY(2.5deg) scaleX(0.35);
+      }
+    }
+
+    @keyframes leafTurnBack {
+      0% {
+        opacity: 0;
+        transform: translateX(-100%) skewY(2deg) scaleX(0.25);
+      }
+      22% {
+        opacity: 0.95;
+      }
+      55% {
+        opacity: 0.9;
+        transform: translateX(-8%) skewY(-1.2deg) scaleX(0.92);
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(105%) skewY(-2deg) scaleX(0.3);
+      }
+    }
+
+    /* View container with smooth page-turn transition */
+    .page-content-wrapper {
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      transition: opacity 0.24s ease, transform 0.28s ease;
+    }
+
+    .page-content-wrapper.is-turning {
+      opacity: 0;
+      transform: translateX(-8px);
+    }
+
+    .view-panel {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .view-panel.is-visible {
+      display: flex;
+    }
+
+    /* ==========================================================================
+       6. VIEW 1: ELEVATOR PITCH (PROLOGUE LANDING PAGE)
+       ========================================================================== */
+    .pitch-body {
+      margin: auto 0;
+      padding: 2.2rem 0.5rem 2.8rem;
+    }
+
+    .pitch-kicker {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 1.8rem;
+    }
+
+    .pitch-paragraph {
+      font-size: 1.62rem;
+      line-height: 1.56;
+      color: var(--ink-primary);
+      font-weight: 400;
+    }
+
+    .pitch-paragraph + .pitch-paragraph {
+      margin-top: 1.5rem;
+    }
+
+    .contact-trigger {
+      background: none;
+      border: none;
+      padding: 0 2px 1px;
+      font: inherit;
+      color: var(--ink-primary);
+      border-bottom: 1.5px dotted var(--terracotta);
+      cursor: pointer;
+      position: relative;
+      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+      animation: inkPulse 3.6s ease-in-out infinite;
+    }
+
+    @keyframes inkPulse {
+      0%, 72%, 100% {
+        border-bottom-color: rgba(163, 72, 54, 0.72);
+        background-color: transparent;
+      }
+      86% {
+        border-bottom-color: rgba(163, 72, 54, 1);
+        background-color: rgba(163, 72, 54, 0.08);
+      }
+    }
+
+    .contact-trigger:hover,
+    .contact-trigger:focus-visible {
+      color: var(--terracotta);
+      background-color: rgba(163, 72, 54, 0.1);
+      outline: none;
+    }
+
+    /* Tactile bottom-right corner curl */
+    .page-corner-curl {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(
+        135deg,
+        transparent 49%,
+        rgba(120, 94, 58, 0.26) 51%,
+        rgba(247, 238, 218, 0.95) 60%,
+        rgba(205, 184, 146, 0.88) 100%
+      );
+      border: none;
+      cursor: pointer;
+      z-index: 15;
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), height 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+      border-radius: 8px 0 5px 0;
+      filter: drop-shadow(-3px -3px 5px rgba(45, 30, 14, 0.22));
+      animation: cornerBeckon 4.2s ease-in-out 1.4s infinite;
+    }
+
+    .page-corner-curl:hover,
+    .page-corner-curl:focus-visible {
+      width: 68px;
+      height: 68px;
+      filter: drop-shadow(-6px -6px 10px rgba(45, 30, 14, 0.32));
+      animation: none;
+      outline: none;
+    }
+
+    @keyframes cornerBeckon {
+      0%, 70%, 100% {
+        width: 48px;
+        height: 48px;
+        filter: drop-shadow(-3px -3px 5px rgba(45, 30, 14, 0.2));
+      }
+      84% {
+        width: 60px;
+        height: 60px;
+        filter: drop-shadow(-5px -5px 9px rgba(45, 30, 14, 0.32));
+      }
+    }
+
+    /* ==========================================================================
+       7. VIEW 2: TABLE OF CONTENTS (19TH-CENTURY INDEX)
+       ========================================================================== */
+    .toc-ornament {
+      display: block;
+      width: 100%;
+      max-width: 310px;
+      height: auto;
+      margin: 0.2rem auto 0.9rem;
+      color: var(--terracotta);
+      opacity: 0.86;
+    }
+
+    .toc-heading {
+      font-family: var(--font-display);
+      font-size: 1.72rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      text-align: center;
+      color: var(--ink-primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .toc-header-row {
+      display: flex;
+      justify-content: flex-end;
+      padding-right: 0.35rem;
+      margin-bottom: 0.35rem;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .toc-row-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-radius: 4px;
+      padding: 0.5rem 0.45rem;
+      display: grid;
+      grid-template-columns: 2.3rem 1fr auto;
+      gap: 0.6rem;
+      align-items: baseline;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: background-color 0.22s ease, transform 0.22s ease;
+    }
+
+    .toc-row-btn:hover,
+    .toc-row-btn.is-highlighted {
+      background-color: rgba(163, 72, 54, 0.085);
+      transform: translateX(3px);
+    }
+
+    .toc-row-btn:focus-visible {
+      outline: 2px solid var(--terracotta);
+      outline-offset: 2px;
+    }
+
+    .toc-row-btn:hover .toc-numeral,
+    .toc-row-btn.is-highlighted .toc-numeral,
+    .toc-row-btn:hover .toc-title,
+    .toc-row-btn.is-highlighted .toc-title {
+      color: var(--terracotta);
+    }
+
+    /* Staggered reveal for TOC entries when flipping to the Index */
+    #view-toc.is-visible .toc-list li {
+      animation: tocReveal 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: calc(var(--row-idx, 0) * 55ms + 60ms);
+    }
+
+    @keyframes tocReveal {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .toc-numeral {
+      font-family: var(--font-display);
+      font-size: 1.04rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      text-align: right;
+      transition: color 0.2s ease;
+    }
+
+    .toc-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.12rem;
+    }
+
+    .toc-title {
+      font-size: 1.2rem;
+      font-style: italic;
+      font-weight: 500;
+      color: var(--ink-primary);
+      line-height: 1.25;
+      transition: color 0.2s ease;
+    }
+
+    .toc-subtitle {
+      font-size: 0.88rem;
+      line-height: 1.38;
+      color: var(--ink-muted);
+    }
+
+    .toc-page {
+      font-size: 1.05rem;
+      color: var(--ink-secondary);
+      font-variant-numeric: oldstyle-nums;
+      padding-left: 0.6rem;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       8. VIEW 3: CHAPTER DETAIL PAGE
+       ========================================================================== */
+    .chapter-body {
+      margin: auto 0;
+      padding: 1.6rem 0.4rem 2.2rem;
+      text-align: center;
+    }
+
+    .chapter-numeral {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 0.65rem;
+    }
+
+    .chapter-title {
+      font-family: var(--font-display);
+      font-size: 2.3rem;
+      font-weight: 600;
+      font-style: italic;
+      line-height: 1.18;
+      color: var(--ink-primary);
+      margin-bottom: 1.2rem;
+    }
+
+    .chapter-divider {
+      width: 64px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--terracotta), transparent);
+      margin: 0 auto 1.6rem;
+    }
+
+    .chapter-description {
+      max-width: 470px;
+      margin: 0 auto 1.35rem;
+      font-size: 1.26rem;
+      line-height: 1.68;
+      color: var(--ink-primary);
+    }
+
+    .chapter-meta-note {
+      font-size: 0.96rem;
+      font-style: italic;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       9. PAGE FOOTER & CONTACT LINKS
+       ========================================================================== */
+    .page-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1.1rem;
+      margin-top: 1.5rem;
+      border-top: 1px solid rgba(90, 72, 52, 0.2);
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      padding-right: 2.4rem; /* Clear the corner curl */
+    }
+
+    .chapter-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .page-turn-btn {
+      background: none;
+      border: none;
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      padding: 0.25rem 0.35rem;
+      border-radius: 4px;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .page-turn-btn:hover,
+    .page-turn-btn:focus-visible {
+      color: var(--terracotta);
+      background-color: rgba(163, 72, 54, 0.09);
+      outline: none;
+    }
+
+    /* Subtle Contact Colophon inside the bottom of the page */
+    .page-contact-colophon {
+      position: relative;
+      z-index: 5;
+      margin-top: 0.85rem;
+      padding-top: 0.7rem;
+      padding-right: 2.4rem;
+      border-top: 1px dotted rgba(90, 72, 52, 0.24);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem 1rem;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .colophon-links {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .colophon-link {
+      color: var(--ink-secondary);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(90, 72, 52, 0.3);
+      padding-bottom: 1px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .colophon-link:hover {
+      color: var(--terracotta);
+      border-color: var(--terracotta);
+    }
+
+    /* ==========================================================================
+       10. DISCREET DESK NAVIGATION OUTSIDE THE BOOK
+       ========================================================================== */
+    .desk-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-top: 0.5rem;
+      color: rgba(215, 195, 156, 0.45);
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .desk-nav-btn {
+      background: none;
+      border: none;
+      color: rgba(235, 220, 185, 0.62);
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      cursor: pointer;
+      padding: 0.35rem 0.45rem;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .desk-nav-btn:hover,
+    .desk-nav-btn.is-current {
+      color: var(--paper-light);
+      border-bottom-color: var(--terracotta);
+    }
+
+    /* ==========================================================================
+       11. VINTAGE CALLING-CARD CONTACT MODAL
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 8, 6, 0.78);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .calling-card {
+      position: relative;
+      width: 100%;
+      max-width: 410px;
+      background: linear-gradient(155deg, #f7efde 0%, #eadbc0 100%);
+      color: var(--ink-primary);
+      padding: 2.4rem 2rem 2rem;
+      border-radius: 6px;
+      border: 1px solid rgba(112, 88, 60, 0.4);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.72),
+        inset 0 0 0 6px #f4ead6,
+        inset 0 0 0 7px rgba(163, 72, 54, 0.32);
+      text-align: center;
+      transform: translateY(14px) scale(0.97);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.is-open .calling-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .calling-card-close {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.9rem;
+      background: none;
+      border: none;
+      font-size: 1.55rem;
+      line-height: 1;
+      color: var(--ink-muted);
+      cursor: pointer;
+      padding: 0.2rem 0.4rem;
+      transition: color 0.2s ease;
+    }
+
+    .calling-card-close:hover {
+      color: var(--terracotta);
+    }
+
+    .calling-card-label {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 0.85rem;
+    }
+
+    .calling-card-email {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 1.35rem;
+      word-break: break-all;
+    }
+
+    .calling-card-actions {
+      display: flex;
+      justify-content: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-vintage {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--ink-primary);
+      color: var(--paper-light);
+      border: 1px solid var(--ink-primary);
+      border-radius: 4px;
+      padding: 0.55rem 1.05rem;
+      font-family: var(--font-display);
+      font-size: 0.94rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-vintage:hover {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+    }
+
+    .btn-vintage-outline {
+      background: transparent;
+      color: var(--ink-primary);
+      border-color: rgba(38, 30, 23, 0.42);
+    }
+
+    .btn-vintage-outline:hover {
+      background: rgba(163, 72, 54, 0.1);
+      color: var(--terracotta);
+      border-color: var(--terracotta);
+    }
+
+    .copy-feedback {
+      min-height: 1.2rem;
+      margin-top: 0.8rem;
+      font-size: 0.88rem;
+      font-style: italic;
+      color: var(--terracotta);
+    }
+
+    /* ==========================================================================
+       12. RESPONSIVE ADAPTATIONS (TABLET & MOBILE)
+       ========================================================================== */
+    @media (max-width: 720px) {
+      :root {
+        --book-tilt: -1.2deg;
+      }
+
+      body {
+        padding: 3.8rem 0.9rem 2.5rem;
+      }
+
+      .left-page-glimpse {
+        left: -14px;
+        width: 18px;
+      }
+
+      .bookmarks-rail,
+      .bookmarks-tassels-rail {
+        top: -38px;
+        left: 0.9rem;
+        right: 0.9rem;
+        gap: 0.1rem;
+      }
+
+      .bookmark-item,
+      .bookmark-tassel-anchor {
+        width: 38px;
+        height: 48px;
+      }
+
+      .bookmark-tab {
+        width: 33px;
+        height: 46px;
+        padding-top: 12px;
+      }
+
+      .bookmark-numeral {
+        font-size: 0.84rem;
+      }
+
+      .bookmark-tassel-wrap {
+        top: 8px;
+        right: -7px;
+        transform: scale(0.78);
+      }
+
+      .book-page {
+        min-height: 640px;
+        padding: 5.2rem 1.35rem 1.75rem 1.75rem;
+      }
+
+      .pitch-paragraph {
+        font-size: 1.32rem;
+      }
+
+      .toc-heading {
+        font-size: 1.35rem;
+        letter-spacing: 0.16em;
+      }
+
+      .toc-row-btn {
+        grid-template-columns: 1.8rem 1fr auto;
+        gap: 0.45rem;
+        padding: 0.5rem 0.3rem;
+      }
+
+      .toc-title {
+        font-size: 1.08rem;
+      }
+
+      .chapter-title {
+        font-size: 1.8rem;
+      }
+    }
+
+    /* Respect user motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       PHYSICAL BOOK STAGE
+       ======================================================================== -->
+  <main class="book-stage" aria-label="Interactive Book Portfolio">
+    <!-- Subtle left-page spine curve & hardcover + stacked page thickness -->
+    <div class="left-page-glimpse" aria-hidden="true"></div>
+    <div class="book-hardcover" aria-hidden="true"></div>
+    <div class="page-stack-right" aria-hidden="true"></div>
+    <div class="page-stack-bottom" aria-hidden="true"></div>
+
+    <!-- Dynamically populated 7 Tasseled Bookmarks: tabs tucked behind page, tassels draped in front -->
+    <nav class="bookmarks-rail" id="bookmarksRail" aria-label="Chapter Bookmarks"></nav>
+    <div class="bookmarks-tassels-rail" id="bookmarksTasselsRail" aria-hidden="true"></div>
+
+    <!-- Main Right-Hand Page -->
+    <article class="book-page">
+      <!-- SVG Paper Texture Grain -->
+      <svg class="paper-grain" width="100%" height="100%" aria-hidden="true">
+        <filter id="vintagePaperNoise">
+          <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+        </filter>
+        <rect width="100%" height="100%" filter="url(#vintagePaperNoise)" />
+      </svg>
+
+      <!-- Warm reading-lamp sheen & physical turning paper leaf -->
+      <div class="page-sheen" id="pageSheen" aria-hidden="true"></div>
+      <div class="page-turn-leaf" id="pageTurnLeaf" aria-hidden="true"></div>
+
+      <!-- Animated Page Content Wrapper -->
+      <div class="page-content-wrapper" id="pageContentWrapper">
+
+        <!-- ==================================================================
+             VIEW 1: ELEVATOR PITCH (PROLOGUE LANDING PAGE)
+             ================================================================== -->
+        <section class="view-panel is-visible" id="view-pitch" aria-label="Elevator Pitch">
+          <div class="pitch-body">
+            <p class="pitch-kicker">Prologue</p>
+            <p class="pitch-paragraph">
+              The world around you comes to life quite easily, if the aromas of fantasy and possibility are added to it. That is also where story tellers come into the picture.
+            </p>
+            <p class="pitch-paragraph">
+              If you are lost in the world of the same old stories, and when you need someone to bring an original idea to life - here my
+              <button type="button" class="contact-trigger" id="openContactBtn">contact</button>.
+            </p>
+          </div>
+
+          <footer class="page-footer">
+            <span>i</span>
+            <button type="button" class="page-turn-btn" data-nav="toc">
+              Table of Contents &rarr;
+            </button>
+          </footer>
+        </section>
+
+        <!-- ==================================================================
+             VIEW 2: TABLE OF CONTENTS (INDEX)
+             ================================================================== -->
+        <section class="view-panel" id="view-toc" aria-label="Table of Contents">
+          <div>
+            <!-- Terracotta Botanical Ornamental Headpiece SVG -->
+            <svg class="toc-ornament" viewBox="0 0 360 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M180 18 C150 6, 108 8, 78 24 C60 34, 48 52, 34 62 C50 58, 66 50, 76 38" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M180 18 C210 6, 252 8, 282 24 C300 34, 312 52, 326 62 C310 58, 294 50, 284 38" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M180 18 C166 34, 168 54, 180 68 C192 54, 194 34, 180 18 Z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+              <path d="M180 26 C173 36, 174 48, 180 56 C186 48, 187 36, 180 26 Z" stroke="currentColor" stroke-width="1.1" fill="none"/>
+              <path d="M180 18 C168 24, 152 34, 144 46 C158 42, 170 34, 180 24" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+              <path d="M180 18 C192 24, 208 34, 216 46 C202 42, 190 34, 180 24" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+              <!-- Left botanical flourishes -->
+              <path d="M98 18 C82 14, 62 18, 46 28 C58 28, 72 26, 84 22" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+              <path d="M74 36 C64 46, 56 60, 54 74 C64 64, 74 52, 82 40" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              <circle cx="52" cy="18" r="2.2" fill="currentColor"/>
+              <circle cx="38" cy="24" r="1.8" fill="currentColor"/>
+              <!-- Right botanical flourishes -->
+              <path d="M262 18 C278 14, 298 18, 314 28 C302 28, 288 26, 276 22" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+              <path d="M286 36 C296 46, 304 60, 306 74 C296 64, 286 52, 278 40" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              <circle cx="308" cy="18" r="2.2" fill="currentColor"/>
+              <circle cx="322" cy="24" r="1.8" fill="currentColor"/>
+            </svg>
+
+            <h1 class="toc-heading">Table of Contents</h1>
+            <div class="toc-header-row"><span>Page</span></div>
+
+            <!-- Dynamically populated from PROJECTS array -->
+            <ol class="toc-list" id="tocList"></ol>
+          </div>
+
+          <footer class="page-footer">
+            <button type="button" class="page-turn-btn is-prev" data-nav="pitch">
+              &larr; Prologue
+            </button>
+            <span>ii</span>
+          </footer>
+        </section>
+
+        <!-- ==================================================================
+             VIEW 3: CHAPTER DETAIL PAGE
+             ================================================================== -->
+        <section class="view-panel" id="view-chapter" aria-label="Chapter Detail">
+          <div class="chapter-body">
+            <p class="chapter-numeral" id="chapterNumeral">Chapter I</p>
+            <h2 class="chapter-title" id="chapterTitle">Project Title</h2>
+            <div class="chapter-divider" aria-hidden="true"></div>
+            <p class="chapter-description" id="chapterDescription"></p>
+            <p class="chapter-meta-note" id="chapterMetaNote"></p>
+          </div>
+
+          <footer class="page-footer">
+            <div class="chapter-nav-group">
+              <button type="button" class="page-turn-btn is-prev" id="prevChapterBtn">
+                &larr; Prev
+              </button>
+              <button type="button" class="page-turn-btn is-prev" data-nav="toc">
+                Index
+              </button>
+            </div>
+            <span id="chapterPageNumber">1</span>
+            <button type="button" class="page-turn-btn" id="nextChapterBtn">
+              Next Chapter &rarr;
+            </button>
+          </footer>
+        </section>
+
+      </div>
+
+      <!-- Subtle Contact Footer on the Page -->
+      <div class="page-contact-colophon" aria-label="Contact links">
+        <span>Zeba Dalal</span>
+        <div class="colophon-links">
+          <a class="colophon-link" href="mailto:zebadalal@proton.me">zebadalal@proton.me</a>
+          <span aria-hidden="true">&middot;</span>
+          <a
+            class="colophon-link"
+            href="https://www.linkedin.com/in/dalal-zeba/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </a>
+        </div>
+      </div>
+
+      <!-- Subtle clickable bottom-right page corner -->
+      <button
+        type="button"
+        class="page-corner-curl"
+        id="pageCornerCurl"
+        title="Turn page"
+        aria-label="Turn to next page"
+      ></button>
+    </article>
+  </main>
+
+  <!-- ========================================================================
+       DISCREET QUICK-JUMP HELPER OUTSIDE THE BOOK
+       ======================================================================== -->
+  <nav class="desk-nav" aria-label="Quick view switcher">
+    <button type="button" class="desk-nav-btn is-current" data-nav="pitch">Elevator Pitch</button>
+    <span aria-hidden="true">|</span>
+    <button type="button" class="desk-nav-btn" data-nav="toc">Table of Contents</button>
+  </nav>
+
+  <!-- ========================================================================
+       VINTAGE CALLING-CARD CONTACT MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="callingCardTitle">
+    <div class="calling-card">
+      <button type="button" class="calling-card-close" id="closeContactBtn" aria-label="Close contact card">&times;</button>
+      <p class="calling-card-label" id="callingCardTitle">Calling Card</p>
+      <p class="calling-card-email" id="contactEmailText">zebadalal@proton.me</p>
+      <div class="calling-card-actions">
+        <button type="button" class="btn-vintage" id="copyEmailBtn">Copy Email</button>
+        <a href="mailto:zebadalal@proton.me" class="btn-vintage btn-vintage-outline">Write a Note</a>
+        <a
+          href="https://www.linkedin.com/in/dalal-zeba/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-vintage btn-vintage-outline"
+        >
+          LinkedIn
+        </a>
+      </div>
+      <p class="copy-feedback" id="copyFeedback" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       INTERACTIVE BOOK ENGINE
+       ======================================================================== -->
+  <script>
+    /**
+     * Single source of truth for all portfolio pieces.
+     * Adding or removing an entry here automatically updates both
+     * the Table of Contents and the number of tasseled bookmarks.
+     */
+    const PROJECTS = [
+      {
+        numeral: 'I',
+        title: 'Att',
+        tocSubtitle: 'Luxury items deep dive',
+        page: 1,
+        description: 'Luxury items deep dive.',
+        note: 'Chapter I — Notes & full case study coming soon.'
+      },
+      {
+        numeral: 'II',
+        title: 'AI Spotify for Plants',
+        tocSubtitle: 'A Kickstarter project questioning how much involvement supporters want and what their product should look like',
+        page: 17,
+        description: 'A Kickstarter project which questions its supporters how much involvement they want and what their product should look like.',
+        note: 'Chapter II — Concept & interactive campaign archive.'
+      },
+      {
+        numeral: 'III',
+        title: '100 Matchsticks',
+        tocSubtitle: 'You can write if you are not too attached to the already constructed meaning',
+        page: 35,
+        description: 'You can write if you are not too attached to the already constructed meaning.',
+        note: 'Chapter III — Experimental writing & narrative craft.'
+      },
+      {
+        numeral: 'IV',
+        title: 'Jingle',
+        tocSubtitle: 'Observation, Insight, Audio-Idea',
+        page: 59,
+        description: 'Observation, Insight, Audio-Idea.',
+        note: 'Chapter IV — Sonic storytelling & brand concepts.'
+      },
+      {
+        numeral: 'V',
+        title: 'Book Reviews: Kate Chopin',
+        tocSubtitle: 'An author re-discovered',
+        page: 77,
+        description: 'Kate Chopin — an author re-discovered.',
+        note: 'Chapter V — Literary criticism & essays.'
+      },
+      {
+        numeral: 'VI',
+        title: 'Scriptwriting: Waterbottles Come to Life',
+        tocSubtitle: 'Purely written scripts',
+        page: 93,
+        description: 'Waterbottles come to life — purely written scripts.',
+        note: 'Chapter VI — Original screenplays & dialogue.'
+      },
+      {
+        numeral: 'VII',
+        title: 'Pitch for a Short Drama',
+        tocSubtitle: 'Story concept & treatment',
+        page: 115,
+        description: 'Story concept & treatment.',
+        note: 'Chapter VII — Dramatic treatment in development.'
+      }
+    ];
+
+    // Application state
+    const state = {
+      currentView: 'pitch', // 'pitch' | 'toc' | 'chapter'
+      activeChapterIndex: null
+    };
+
+    // DOM References
+    const bookStage = document.querySelector('.book-stage');
+    const bookPage = document.querySelector('.book-page');
+    const pageSheen = document.getElementById('pageSheen');
+    const pageTurnLeaf = document.getElementById('pageTurnLeaf');
+    const bookmarksRail = document.getElementById('bookmarksRail');
+    const bookmarksTasselsRail = document.getElementById('bookmarksTasselsRail');
+    const tocList = document.getElementById('tocList');
+    const pageContentWrapper = document.getElementById('pageContentWrapper');
+    const pageCornerCurl = document.getElementById('pageCornerCurl');
+    const deskNavBtns = document.querySelectorAll('.desk-nav-btn');
+
+    const viewPanels = {
+      pitch: document.getElementById('view-pitch'),
+      toc: document.getElementById('view-toc'),
+      chapter: document.getElementById('view-chapter')
+    };
+
+    const chapterNumeralEl = document.getElementById('chapterNumeral');
+    const chapterTitleEl = document.getElementById('chapterTitle');
+    const chapterDescriptionEl = document.getElementById('chapterDescription');
+    const chapterMetaNoteEl = document.getElementById('chapterMetaNote');
+    const chapterPageNumberEl = document.getElementById('chapterPageNumber');
+    const prevChapterBtn = document.getElementById('prevChapterBtn');
+    const nextChapterBtn = document.getElementById('nextChapterBtn');
+
+    const contactModal = document.getElementById('contactModal');
+    const openContactBtn = document.getElementById('openContactBtn');
+    const closeContactBtn = document.getElementById('closeContactBtn');
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    const copyFeedback = document.getElementById('copyFeedback');
+    const contactEmailText = document.getElementById('contactEmailText');
+
+    /**
+     * Generates the SVG for the hanging cream cord, antique brass spiral,
+     * pearl bead, and cream thread tassel.
+     */
+    function createTasselSVG(uniqueId) {
+      return `
+        <svg width="34" height="104" viewBox="0 0 44 126" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="pearl-${uniqueId}" cx="38%" cy="32%" r="65%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="55%" stop-color="#ece8df" />
+              <stop offset="100%" stop-color="#bfb6a6" />
+            </radialGradient>
+            <linearGradient id="tassel-${uniqueId}" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#dfd5c3" />
+              <stop offset="48%" stop-color="#f7f2e7" />
+              <stop offset="100%" stop-color="#d4c7b0" />
+            </linearGradient>
+          </defs>
+
+          <!-- Thin Cream Cord from Eyelet -->
+          <path d="M21.2 4 C21 16, 21.3 26, 21.5 38" stroke="#f0e7d6" stroke-width="1.6" stroke-linecap="round" />
+          <path d="M22.8 4 C23 16, 22.7 26, 22.5 38" stroke="#d5c6ac" stroke-width="1.2" stroke-linecap="round" />
+
+          <!-- Antique Brass Spiral Charm -->
+          <g transform="translate(22, 46)">
+            <circle r="8.2" fill="#3a2f22" stroke="#6d593e" stroke-width="1.1" />
+            <path
+              d="M0 0 C1.5 0, 2 1.8, 0.5 2.6 C-1.6 3.5, -3.4 1.6, -3 -0.8 C-2.5 -3.6, 0.8 -5, 3.4 -3.6 C6.2 -2, 6.2 2.4, 3.6 4.8 C0.5 7.4, -4.6 6.2, -6 2.2 C-7.2 -1.6, -5 -6.2, -0.4 -6.6"
+              stroke="#9a825e"
+              stroke-width="1.15"
+              stroke-linecap="round"
+              fill="none"
+            />
+          </g>
+
+          <!-- Connecting Cord -->
+          <line x1="22" y1="54" x2="22" y2="59" stroke="#e8decb" stroke-width="1.6" />
+
+          <!-- White Pearl Bead -->
+          <circle cx="22" cy="63.5" r="5" fill="url(#pearl-${uniqueId})" stroke="#c9bfb0" stroke-width="0.6" />
+          <ellipse cx="20.4" cy="61.6" rx="1.6" ry="1.1" fill="#ffffff" opacity="0.85" />
+
+          <!-- Tassel Cap & Wrapped Neck -->
+          <path d="M17.5 70 C17.5 67.5, 26.5 67.5, 26.5 70 L27.5 76 L16.5 76 Z" fill="url(#tassel-${uniqueId})" />
+          <rect x="16.2" y="75.2" width="11.6" height="3.2" rx="1.2" fill="#e6dcc9" stroke="#bfb29a" stroke-width="0.6" />
+
+          <!-- Cream Thread Tassel Skirt -->
+          <path d="M16.5 78.4 L9.5 117.5 C15 120.5, 29 120.5, 34.5 117.5 L27.5 78.4 Z" fill="url(#tassel-${uniqueId})" />
+
+          <!-- Individual Thread Strands -->
+          <g stroke="#bfb198" stroke-width="0.7" opacity="0.78">
+            <line x1="17.5" y1="79" x2="12.2" y2="117.5" />
+            <line x1="19" y1="79" x2="15.2" y2="118.5" />
+            <line x1="20.5" y1="79" x2="18.5" y2="119" />
+            <line x1="22" y1="79" x2="22" y2="119.5" />
+            <line x1="23.5" y1="79" x2="25.5" y2="119" />
+            <line x1="25" y1="79" x2="28.8" y2="118.5" />
+            <line x1="26.5" y1="79" x2="31.8" y2="117.5" />
+          </g>
+          <g stroke="#fffaf0" stroke-width="0.65" opacity="0.72">
+            <line x1="18.2" y1="79" x2="13.8" y2="118" />
+            <line x1="21.2" y1="79" x2="20.2" y2="119.2" />
+            <line x1="24.2" y1="79" x2="27.1" y2="118.6" />
+          </g>
+        </svg>
+      `;
+    }
+
+    /**
+     * Synchronizes hover state across the bookmark tab, its front-draped tassel,
+     * and the corresponding Table of Contents row.
+     */
+    function setHoverSync(idx, isHovered) {
+      const bm = bookmarksRail.querySelector(`.bookmark-item[data-index="${idx}"]`);
+      const tassel = bookmarksTasselsRail.querySelector(`.bookmark-tassel-anchor[data-index="${idx}"]`);
+      const row = tocList.querySelector(`.toc-row-btn[data-index="${idx}"]`);
+      if (bm) bm.classList.toggle('is-hovered', isHovered);
+      if (tassel) tassel.classList.toggle('is-hovered', isHovered);
+      if (row) row.classList.toggle('is-highlighted', isHovered);
+    }
+
+    /**
+     * Highlights the currently open chapter's bookmark.
+     */
+    function updateActiveBookmark() {
+      bookmarksRail.querySelectorAll('.bookmark-item').forEach((bm) => {
+        const idx = Number(bm.dataset.index);
+        bm.classList.toggle('is-active', state.activeChapterIndex === idx);
+      });
+      bookmarksTasselsRail.querySelectorAll('.bookmark-tassel-anchor').forEach((t) => {
+        const idx = Number(t.dataset.index);
+        t.classList.toggle('is-active', state.activeChapterIndex === idx);
+      });
+    }
+
+    /**
+     * Populates both the two-layer tasseled bookmarks and the Table of Contents
+     * directly from the PROJECTS array.
+     */
+    function renderPortfolioItems() {
+      bookmarksRail.innerHTML = '';
+      bookmarksTasselsRail.innerHTML = '';
+      tocList.innerHTML = '';
+
+      PROJECTS.forEach((project, idx) => {
+        // Subtle physical depth curve across the 7 bookmarks
+        const ratio = PROJECTS.length > 1 ? idx / (PROJECTS.length - 1) : 0;
+        const scale = (1 - ratio * 0.045).toFixed(3);
+        const stepY = (ratio * 5).toFixed(1);
+        const rotY = ((ratio - 0.5) * 6).toFixed(1);
+        const rotX = (ratio * 2).toFixed(1);
+        const skewX = ((ratio - 0.5) * 2).toFixed(1);
+        const brightness = (1 - ratio * 0.06).toFixed(2);
+        const sepia = (ratio * 0.08).toFixed(2);
+
+        // 1a. Create Bookmark Tab (tucked BEHIND the page)
+        const bmBtn = document.createElement('button');
+        bmBtn.type = 'button';
+        bmBtn.className = 'bookmark-item';
+        bmBtn.dataset.index = idx;
+        bmBtn.setAttribute('aria-label', `Open Chapter ${project.numeral}: ${project.title}`);
+        bmBtn.style.setProperty('--bm-scale', scale);
+        bmBtn.style.setProperty('--bm-y', `${stepY}px`);
+        bmBtn.style.setProperty('--bm-rot-y', `${rotY}deg`);
+        bmBtn.style.setProperty('--bm-rot-x', `${rotX}deg`);
+        bmBtn.style.setProperty('--bm-skew-x', `${skewX}deg`);
+        bmBtn.style.setProperty('--bm-brightness', brightness);
+        bmBtn.style.setProperty('--bm-sepia', sepia);
+        bmBtn.style.zIndex = String(20 - idx);
+        bmBtn.innerHTML = `
+          <span class="bookmark-tab">
+            <span class="bookmark-numeral">${project.numeral}</span>
+          </span>
+        `;
+
+        // 1b. Create Matching Tassel + Tooltip Anchor (draped IN FRONT of the page)
+        const tasselAnchor = document.createElement('div');
+        tasselAnchor.className = 'bookmark-tassel-anchor';
+        tasselAnchor.dataset.index = idx;
+        tasselAnchor.style.setProperty('--bm-scale', scale);
+        tasselAnchor.style.setProperty('--bm-y', `${stepY}px`);
+        tasselAnchor.style.setProperty('--bm-rot-y', `${rotY}deg`);
+        tasselAnchor.style.setProperty('--bm-rot-x', `${rotX}deg`);
+        tasselAnchor.style.setProperty('--bm-skew-x', `${skewX}deg`);
+        tasselAnchor.style.setProperty('--bm-brightness', brightness);
+        tasselAnchor.style.setProperty('--bm-sepia', sepia);
+        tasselAnchor.style.setProperty('--sway-delay', `${(idx * 0.42).toFixed(2)}s`);
+        tasselAnchor.style.setProperty('--sway-dur', `${(4.2 + (idx % 3) * 0.55).toFixed(2)}s`);
+        tasselAnchor.style.zIndex = String(20 - idx);
+        tasselAnchor.innerHTML = `
+          <span class="bookmark-tooltip">${project.numeral}. ${project.title}</span>
+          <span class="bookmark-tassel-wrap">${createTasselSVG(idx)}</span>
+        `;
+
+        // Cross-highlight TOC row & sync tassel when hovering bookmark
+        bmBtn.addEventListener('mouseenter', () => setHoverSync(idx, true));
+        bmBtn.addEventListener('mouseleave', () => setHoverSync(idx, false));
+        bmBtn.addEventListener('focus', () => setHoverSync(idx, true));
+        bmBtn.addEventListener('blur', () => setHoverSync(idx, false));
+        bmBtn.addEventListener('click', () => {
+          const dir =
+            state.activeChapterIndex !== null && idx < state.activeChapterIndex
+              ? 'back'
+              : 'forward';
+          openChapter(idx, dir);
+        });
+
+        bookmarksRail.appendChild(bmBtn);
+        bookmarksTasselsRail.appendChild(tasselAnchor);
+
+        // 2. Create Table of Contents Row
+        const li = document.createElement('li');
+        li.style.setProperty('--row-idx', idx);
+        const rowBtn = document.createElement('button');
+        rowBtn.type = 'button';
+        rowBtn.className = 'toc-row-btn';
+        rowBtn.dataset.index = idx;
+        rowBtn.innerHTML = `
+          <span class="toc-numeral">${project.numeral}.</span>
+          <span class="toc-text">
+            <span class="toc-title">${project.title}</span>
+            <span class="toc-subtitle">${project.tocSubtitle}</span>
+          </span>
+          <span class="toc-page">${project.page}</span>
+        `;
+
+        rowBtn.addEventListener('mouseenter', () => setHoverSync(idx, true));
+        rowBtn.addEventListener('mouseleave', () => setHoverSync(idx, false));
+        rowBtn.addEventListener('focus', () => setHoverSync(idx, true));
+        rowBtn.addEventListener('blur', () => setHoverSync(idx, false));
+        rowBtn.addEventListener('click', () => openChapter(idx, 'forward'));
+
+        li.appendChild(rowBtn);
+        tocList.appendChild(li);
+      });
+    }
+
+    /**
+     * Smoothly transitions between views ('pitch', 'toc', 'chapter')
+     * with a physical sweeping paper-leaf animation.
+     */
+    let isPageTurning = false;
+
+    function switchView(targetView, onBeforeShow, direction = 'forward') {
+      if (isPageTurning) return;
+      isPageTurning = true;
+
+      pageContentWrapper.classList.add('is-turning');
+
+      const flipClass = direction === 'back' ? 'is-flipping-back' : 'is-flipping-forward';
+      pageTurnLeaf.classList.remove('is-flipping-forward', 'is-flipping-back');
+      void pageTurnLeaf.offsetWidth;
+      pageTurnLeaf.classList.add(flipClass);
+
+      window.setTimeout(() => {
+        if (typeof onBeforeShow === 'function') {
+          onBeforeShow();
+        }
+
+        Object.keys(viewPanels).forEach((key) => {
+          viewPanels[key].classList.toggle('is-visible', key === targetView);
+        });
+
+        state.currentView = targetView;
+        if (targetView !== 'chapter') {
+          state.activeChapterIndex = null;
+        }
+
+        updateActiveBookmark();
+        updateDeskNav();
+
+        pageContentWrapper.classList.remove('is-turning');
+      }, 240);
+
+      window.setTimeout(() => {
+        pageTurnLeaf.classList.remove(flipClass);
+        isPageTurning = false;
+      }, 580);
+    }
+
+    /**
+     * Opens a specific chapter by index.
+     */
+    function openChapter(index, direction = 'forward') {
+      const project = PROJECTS[index];
+      if (!project) return;
+
+      switchView(
+        'chapter',
+        () => {
+          state.activeChapterIndex = index;
+          chapterNumeralEl.textContent = `Chapter ${project.numeral}`;
+          chapterTitleEl.textContent = project.title;
+          chapterDescriptionEl.textContent = project.description;
+          chapterMetaNoteEl.textContent = project.note;
+          chapterPageNumberEl.textContent = project.page;
+          const isFirst = index === 0;
+          const isLast = index === PROJECTS.length - 1;
+          prevChapterBtn.innerHTML = isFirst ? '&larr; Prologue' : '&larr; Prev';
+          nextChapterBtn.innerHTML = isLast ? 'Back to Prologue &rarr;' : 'Next Chapter &rarr;';
+        },
+        direction
+      );
+    }
+
+    /**
+     * Updates the discreet quick-jump links outside the book.
+     */
+    function updateDeskNav() {
+      deskNavBtns.forEach((btn) => {
+        btn.classList.toggle('is-current', btn.dataset.nav === state.currentView);
+      });
+    }
+
+    // Wire up all data-nav buttons (Prologue / Table of Contents)
+    document.querySelectorAll('[data-nav]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.nav;
+        if (target === 'pitch' || target === 'toc') {
+          if (target === state.currentView) return;
+          const dir = target === 'pitch' || state.currentView === 'chapter' ? 'back' : 'forward';
+          switchView(target, null, dir);
+        }
+      });
+    });
+
+    // Previous & Next Chapter buttons inside Chapter Detail view
+    prevChapterBtn.addEventListener('click', () => {
+      if (state.activeChapterIndex === null) return;
+      if (state.activeChapterIndex > 0) {
+        openChapter(state.activeChapterIndex - 1, 'back');
+      } else {
+        switchView('pitch', null, 'back');
+      }
+    });
+
+    nextChapterBtn.addEventListener('click', () => {
+      if (state.activeChapterIndex === null) return;
+      if (state.activeChapterIndex < PROJECTS.length - 1) {
+        openChapter(state.activeChapterIndex + 1, 'forward');
+      } else {
+        switchView('pitch', null, 'forward');
+      }
+    });
+
+    // Helper functions for forward / backward page turning
+    function turnPageForward() {
+      if (state.currentView === 'pitch') {
+        switchView('toc', null, 'forward');
+      } else if (state.currentView === 'toc') {
+        openChapter(0, 'forward');
+      } else if (state.currentView === 'chapter') {
+        if (state.activeChapterIndex < PROJECTS.length - 1) {
+          openChapter(state.activeChapterIndex + 1, 'forward');
+        } else {
+          switchView('pitch', null, 'forward');
+        }
+      }
+    }
+
+    function turnPageBackward() {
+      if (state.currentView === 'toc') {
+        switchView('pitch', null, 'back');
+      } else if (state.currentView === 'chapter') {
+        if (state.activeChapterIndex > 0) {
+          openChapter(state.activeChapterIndex - 1, 'back');
+        } else {
+          switchView('toc', null, 'back');
+        }
+      }
+    }
+
+    // Clicking the tactile bottom-right page corner advances the book naturally
+    pageCornerCurl.addEventListener('click', turnPageForward);
+
+    /* ========================================================================
+       INVITATION WAVE, READING-LAMP PARALLAX, KEYBOARD & TOUCH SWIPE
+       ======================================================================== */
+    function playInvitationWave() {
+      const bookmarks = bookmarksRail.querySelectorAll('.bookmark-item');
+      const tassels = bookmarksTasselsRail.querySelectorAll('.bookmark-tassel-anchor');
+      bookmarks.forEach((bm, idx) => {
+        window.setTimeout(() => {
+          bm.classList.add('is-wave');
+          if (tassels[idx]) tassels[idx].classList.add('is-wave');
+          window.setTimeout(() => {
+            bm.classList.remove('is-wave');
+            if (tassels[idx]) tassels[idx].classList.remove('is-wave');
+          }, 420);
+        }, 700 + idx * 95);
+      });
+    }
+
+    // Subtle 3D book tilt & warm reading-lamp sheen following pointer on desktop
+    if (window.matchMedia('(pointer: fine)').matches) {
+      document.addEventListener('mousemove', (e) => {
+        const normX = (e.clientX / window.innerWidth - 0.5) * 2;
+        const normY = (e.clientY / window.innerHeight - 0.5) * 2;
+        bookStage.style.setProperty('--tilt-y', `${(normX * 2.2).toFixed(2)}deg`);
+        bookStage.style.setProperty('--tilt-x', `${(-normY * 1.8).toFixed(2)}deg`);
+      });
+
+      bookPage.addEventListener('mousemove', (e) => {
+        const rect = bookPage.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        pageSheen.style.setProperty('--sheen-x', `${x.toFixed(1)}%`);
+        pageSheen.style.setProperty('--sheen-y', `${y.toFixed(1)}%`);
+      });
+
+      document.addEventListener('mouseleave', () => {
+        bookStage.style.setProperty('--tilt-x', '0deg');
+        bookStage.style.setProperty('--tilt-y', '0deg');
+      });
+    }
+
+    // Keyboard arrow navigation for turning pages
+    document.addEventListener('keydown', (e) => {
+      if (contactModal.classList.contains('is-open')) {
+        if (e.key === 'Escape') closeContactModal();
+        return;
+      }
+      if (e.key === 'ArrowRight') turnPageForward();
+      if (e.key === 'ArrowLeft') turnPageBackward();
+    });
+
+    // Touch swipe support on the book page for mobile/tablet
+    let touchStartX = 0;
+    let touchStartY = 0;
+    bookPage.addEventListener(
+      'touchstart',
+      (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+        touchStartY = e.changedTouches[0].clientY;
+      },
+      { passive: true }
+    );
+
+    bookPage.addEventListener(
+      'touchend',
+      (e) => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0) turnPageForward();
+          else turnPageBackward();
+        }
+      },
+      { passive: true }
+    );
+
+    /* ========================================================================
+       CALLING-CARD CONTACT MODAL & CLIPBOARD COPY
+       ======================================================================== */
+    function openContactModal() {
+      copyFeedback.textContent = '';
+      contactModal.classList.add('is-open');
+      closeContactBtn.focus();
+    }
+
+    function closeContactModal() {
+      contactModal.classList.remove('is-open');
+    }
+
+    openContactBtn.addEventListener('click', openContactModal);
+    closeContactBtn.addEventListener('click', closeContactModal);
+    contactModal.addEventListener('click', (e) => {
+      if (e.target === contactModal) closeContactModal();
+    });
+
+    copyEmailBtn.addEventListener('click', () => {
+      const email = contactEmailText.textContent.trim();
+      const tempInput = document.createElement('textarea');
+      tempInput.value = email;
+      tempInput.setAttribute('readonly', '');
+      tempInput.style.position = 'absolute';
+      tempInput.style.left = '-9999px';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        copyFeedback.textContent = 'Copied to your clipboard.';
+      } catch (err) {
+        copyFeedback.textContent = 'Please copy the address above.';
+      }
+      document.body.removeChild(tempInput);
+    });
+
+    // Initialize on load
+    renderPortfolioItems();
+    playInvitationWave();
+  </script>
+</body>
+</html>
